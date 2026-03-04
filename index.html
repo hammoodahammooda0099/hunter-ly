@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUNTER STORE</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#0f172a,#0b1120);
+color:white;
+direction:rtl;
+}
+
+.header{
+padding:15px;
+background:#111827;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.balance{
+background:#1f2937;
+padding:8px 15px;
+border-radius:20px;
+}
+
+.section{
+padding:20px;
+}
+
+.card{
+background:#1e293b;
+padding:15px;
+margin:10px 0;
+border-radius:12px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+button{
+background:#22c55e;
+border:none;
+padding:8px 15px;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:8px;
+border:none;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:#1e293b;
+padding:20px;
+border-radius:12px;
+width:90%;
+max-width:400px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h2>HUNTER STORE</h2>
+<div class="balance">الرصيد: <span id="balance">0</span> د.ل</div>
+</div>
+
+<div class="section">
+<h3>شحن ببجي</h3>
+
+<div class="card">
+60 UC
+<button onclick="buy(15)">15 د.ل</button>
+</div>
+
+<div class="card">
+325 UC
+<button onclick="buy(73)">73 د.ل</button>
+</div>
+
+<div class="card">
+660 UC
+<button onclick="buy(145)">145 د.ل</button>
+</div>
+
+<h3>جواهر فري فاير</h3>
+
+<div class="card">
+231 جوهرة
+<button onclick="buy(32)">32 د.ل</button>
+</div>
+
+<div class="card">
+583 جوهرة
+<button onclick="buy(80)">80 د.ل</button>
+</div>
+
+<div class="card">
+1188 جوهرة
+<button onclick="buy(155)">155 د.ل</button>
+</div>
+
+<button onclick="openAddMoney()">إضافة رصيد</button>
+
+</div>
+
+<!-- نافذة إضافة رصيد -->
+<div class="modal" id="addMoneyModal">
+<div class="modal-content">
+<h3>إضافة رصيد</h3>
+
+<p>أرسل المبلغ إلى أحد الأرقام:</p>
+<p style="color:#22c55e;">218930866948</p>
+<p style="color:#22c55e;">218924654058</p>
+
+<input type="text" id="transferNumber" placeholder="رقمك الذي حولت منه">
+<input type="number" id="amount" placeholder="المبلغ">
+
+<button onclick="confirmAdd()">تأكيد الدفع</button>
+<button onclick="closeAddMoney()">إلغاء</button>
+</div>
+</div>
+
+<script>
+let balance = 0;
+
+function openAddMoney(){
+document.getElementById("addMoneyModal").style.display="flex";
+}
+
+function closeAddMoney(){
+document.getElementById("addMoneyModal").style.display="none";
+}
+
+function confirmAdd(){
+let number=document.getElementById("transferNumber").value;
+let amount=parseInt(document.getElementById("amount").value);
+
+if(number=="" || isNaN(amount)){
+alert("تأكد من إدخال البيانات بشكل صحيح");
+return;
+}
+
+balance+=amount;
+document.getElementById("balance").innerText=balance;
+alert("تم إضافة الرصيد بنجاح ✅");
+closeAddMoney();
+}
+
+function buy(price){
+
+let userId = prompt("أدخل ID الحساب الخاص بك");
+
+if(!userId){
+alert("يجب إدخال ID للتأكيد أنك تمتلك حساب");
+return;
+}
+
+if(balance < price){
+alert("رصيدك غير كافي ❌");
+return;
+}
+
+balance-=price;
+document.getElementById("balance").innerText=balance;
+
+alert("تم إنشاء الطلب بنجاح ✅");
+}
+</script>
+
+</body>
+</html>
